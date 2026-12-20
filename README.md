@@ -11,6 +11,19 @@
 
 ---
 
+### By the numbers
+
+| | |
+|---|---|
+| **$9.7M+** | processed through the marketplace I run engineering for |
+| **24,000+** | bookings on the platform |
+| **1 engineer** | me: sole engineer on the whole platform, web, mobile, and backend |
+| **~94%** | of the production payment-core code, by git blame |
+| **180+** | merged PRs at JamJuice |
+| **≤ 1** | charge per recipient per booking, enforced on every path to Stripe |
+
+---
+
 ### What I do
 
 I'm a founding full-stack engineer at [JamJuice](https://jamjuice.com), a live-music booking marketplace that has processed **$9.7M+ across 24,000+ bookings**. I started as one of two engineers and am now the sole engineer. I own the whole platform and designed its payments: Stripe Connect payouts, ACH, automated organization billing, and fee logic.
@@ -20,6 +33,33 @@ I'm a founding full-stack engineer at [JamJuice](https://jamjuice.com), a live-m
 - **Reliable side effects.** I built a transactional notification outbox: the receipt commits with the charge, delivery is deduplicated per channel, and repeated failures dead-letter with an alert.
 - **Production ownership.** I'm the primary maintainer of our Inngest job layer (billing, payments, notifications, exports) and handle Sentry triage, Stripe investigations, and CI/CD. Risky money paths ship behind kill switches after a shadow run.
 - **Volume.** 180+ merged PRs across the Next.js web app, Expo/React Native mobile app, and Node.js/MongoDB backend. By git blame, I wrote about 94% of the payment-core code in production.
+
+#### The payout state machine
+
+Every payout lives in one of eight states. The database only accepts moves on this allow-list, so a racing job, a duplicate webhook, or a crash mid-charge can't push money into a state it shouldn't be in.
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> pending
+    pending --> submitting: claim + idempotent Stripe call
+    submitting --> processing: ACH accepted
+    submitting --> paid
+    processing --> paid: settled
+    paid --> refunded
+    submitting --> failed
+    processing --> failed
+    failed --> processing: Stripe resumes the same charge (only exception)
+    submitting --> canceled
+    processing --> canceled
+    pending --> needs_review: money already in flight
+    submitting --> needs_review: ambiguous answer, fail closed
+    processing --> needs_review
+    paid --> needs_review
+    refunded --> [*]
+    canceled --> [*]
+    needs_review --> [*]
+```
 
 The full write-ups, with the failure modes and how each one is handled, are on [dalvarino.net](https://www.dalvarino.net).
 
@@ -48,3 +88,25 @@ The full write-ups, with the failure modes and how each one is handled, are on [
 - **Correctness lives in the database.** Invariants are enforced by queries and transitions, not by every caller remembering the rules.
 - **Ship risky changes in stages.** Shadow runs, dry-run backfills, and kill switches before full rollout.
 - **Boring tech, good tests.** I choose what's easy to operate and test the edge cases that cost money.
+
+---
+
+### GitHub activity
+
+Most of my work is in private repos, so these count private contributions.
+
+<p align="center">
+  <img
+    src="https://github-readme-stats-omega-nine-40.vercel.app/api?username=AspireVenom&count_private=true&show_icons=true&theme=neon&hide_border=true&hide_rank=true&hide=stars,issues,contribs&v=7"
+    alt="GitHub stats"
+  />
+  <img
+    src="https://github-readme-stats-omega-nine-40.vercel.app/api/top-langs?username=AspireVenom&layout=compact&theme=neon&hide_border=true&hide=html,css,scss,less,shell,dockerfile,makefile,batchfile,powershell,hack,cython,ejs,mdx&size_weight=0.5&count_weight=0.5&v=6"
+    alt="Top languages"
+  />
+  <br/>
+  <img
+    src="https://github-readme-streak-gules.vercel.app?user=Aspirevenom&theme=dark-smoky&hide_border=true&mode=weekly"
+    alt="GitHub weekly streak"
+  />
+</p>
