@@ -1,129 +1,50 @@
-<h1 align="center">Hi 👋, I'm Douglas Alvarino</h1>
-<h3 align="center">I build secure, high‑performance apps at the intersection of AI, full‑stack dev, and systems</h3>
+<h1 align="center">Douglas Alvarino</h1>
+<h3 align="center">Backend & payments engineer. I build the money movement marketplaces run on.</h3>
 
 <p align="center">
-  <img
-    src="https://readme-typing-svg.demolab.com?font=monaspace+radon&weight=700&size=28&duration=2300&pause=900&center=true&vCenter=true&width=720&height=70&lines=Shipping+Rust+%2B+React+apps;EX-CTO+%40+Styloop+%E2%80%94+AI%2FML+in+prod;Vimurai%3A+AI+Neovim+plugin;MLB+Elo+%2B+simulations;Cybersecurity+%2F+systems+%2F+DevOps"
-    alt="Typing intro"
-  />
+  <b>Tampa, FL · Remote</b> · Open to senior backend and payments roles
+  <br/>
+  <a href="https://www.dalvarino.net">Portfolio & case studies</a> ·
+  <a href="https://www.linkedin.com/in/dalvarino">LinkedIn</a> ·
+  <a href="mailto:alvarino@usf.edu">Email</a>
 </p>
 
-
----
-[![An image of @aspirevenom's Holopin badges, which is a link to view their full Holopin profile](https://holopin.me/aspirevenom)](https://holopin.io/@aspirevenom)
-
-### About Me
-- **Full‑Stack Software Engineer** @ [Jamjuice](https://jamjuice.com)
-- Founder & Full‑Stack Engineer @ [OnlyFollowers](https://onlyfollowers.org)
-- Ex‑CTO at [Styloop](https://styloop.ai) — led engineering for an AI‑powered interior design platform
-- Built [SwipeToAdopt.org](https://swipetoadopt.org) — Rust + React pet adoption platform used by ~1,300+ people
-- Creator of **Vimurai** — AI Neovim plugin with live diff previews
-- Built **MLB Elo & Bayesian rating systems** in Python + PyTorch with hyperparameter tuning; ~72% accuracy
-- Cybersecurity student; believe "every line of code is a liability"
-- Avid AI pessimist (no, Cursor isn’t magic)
 ---
 
-### Tech Stack
+### What I do
 
-![Rust](https://img.shields.io/badge/Rust-%23000000.svg?style=flat&logo=rust&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3670A0?style=flat&logo=python&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
-![Axum](https://img.shields.io/badge/Axum-Rust-red?style=flat)
-![Neovim](https://img.shields.io/badge/Neovim-57A143?style=flat&logo=neovim&logoColor=white)
-![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat&logo=nginx&logoColor=white)
-![DigitalOcean](https://img.shields.io/badge/DigitalOcean-0080FF?style=flat&logo=digitalocean&logoColor=white)
+I'm a founding full-stack engineer at [JamJuice](https://jamjuice.com), a live-music booking marketplace that has processed **$9.7M+ across 24,000+ bookings**. I started as one of two engineers and am now the sole engineer. I own the whole platform and designed its payments: Stripe Connect payouts, ACH, automated organization billing, and fee logic.
+
+- **Payout engine.** I designed it as a ledger driven by an explicit state machine. Every money state change is a compare-and-set transition the database checks. Stripe calls are idempotent, and webhook reconciliation runs inside database transactions.
+- **One charge per recipient, by construction.** Offers get replaced and line-ups change while bank payments are still settling. One shared check runs on every path that can reach Stripe, and anything ambiguous is parked for a human instead of charged.
+- **Reliable side effects.** I built a transactional notification outbox: the receipt commits with the charge, delivery is deduplicated per channel, and repeated failures dead-letter with an alert.
+- **Production ownership.** I'm the primary maintainer of our Inngest job layer (billing, payments, notifications, exports) and handle Sentry triage, Stripe investigations, and CI/CD. Risky money paths ship behind kill switches after a shadow run.
+- **Volume.** 180+ merged PRs across the Next.js web app, Expo/React Native mobile app, and Node.js/MongoDB backend. By git blame, I wrote about 94% of the payment-core code in production.
+
+The full write-ups, with the failure modes and how each one is handled, are on [dalvarino.net](https://www.dalvarino.net).
 
 ---
 
-### Featured SOLO Projects
+### Other work
 
-- **SwipeToAdopt.org** — Rust (Axum) + React app enabling humane pet adoption at scale.
-  - Auth, image processing, search, and deployments on DigitalOcean
-  - [Website](https://swipetoadopt.org)
-- **Vimurai** — Neovim + AI plugin with live diff previews, optimized UX for code review.
-  - Context windows, prompt templates, and safe‑edit workflows
-  - OUTDATED, I became an AI DOOMER
-- **MLB Ratings** — Elo + Bayesian ratings in Python/PyTorch with hyperparameter sweeps.
-  - Simulation tooling and backtesting; ~72% prediction accuracy
+- **[Only Followers](https://onlyfollowers.org)**: creator subscription platform; I was the only engineer through launch. Stripe Connect subscriptions, one-time video unlocks, and live donations, each with its own fee path and per-creator revenue split. Includes a reconciliation audit that cross-checks every payment against the earnings ledger.
+- **Aspire Consult LLC**: my consultancy (2024–2026). I built and shipped production software for clients in regulated cannabis (METRC compliance workflows), creator media, and interior design ([Styloop](https://styloop.ai), Stripe Connect payments on client proposals).
+- **[SwipeToAdopt.org](https://swipetoadopt.org)**: Rust (Axum) + React pet adoption app, used by about 1,300 people.
+- **[MLB Elo ratings](https://github.com/AspireVenom/EloSystem)**: Elo and Bayesian team ratings in Python/PyTorch, with backtesting; about 72% prediction accuracy.
 
 ---
 
-### 🧭 Engineering Principles
+### Stack
 
-- **Security first**: minimize attack surface; secrets hygiene; least privilege.
-- **Type‑safety**: Rust/TypeScript strict; validate boundaries; no silent failures.
-- **Observability**: structured logs, metrics, traces; measure before optimizing.
-- **Simplicity**: prefer boring tech; optimize for operability and maintainability.
-- **DX matters**: scripts, docs, and reproducible environments are features.
+**Daily:** TypeScript · Node.js · Next.js · React / React Native (Expo) · MongoDB · PostgreSQL (Prisma) · Stripe Connect · Inngest · Sentry · GitHub Actions · Vercel
+
+**Also:** Rust (Axum) · Python · PyTorch
 
 ---
 
-### Currently
+### How I work
 
-- Producing features for JamJuice & fixing bugs!
-- Iterating on Rust services with Axum and async concurrency.
-- Looking for Open-Source projects to support!
-- Exploring ML‑assisted developer tooling and safety rails.
-
-### GitHub Stats
-
-<p align="center">
-  <!-- GitHub Stats -->
-  <img 
-    src="https://github-readme-stats-omega-nine-40.vercel.app/api?username=AspireVenom&count_private=true&show_icons=true&theme=neon&hide_border=true&force_rank=A%2B&rank_percentile=1&v=6" 
-    alt="GitHub Stats" 
-  />
-  <br/>
-  <img
-    src="https://github-readme-streak-gules.vercel.app?user=Aspirevenom&theme=dark-smoky&hide_border=true&mode=weekly&exclude_days=Sun%2CFri%2CSat"
-    alt="GitHub Weekly Streak"
-  />
-  <br/>
-  <img
-    src="https://github-readme-streak-gules.vercel.app?user=Aspirevenom&theme=rust-ferris-dark&hide_border=true&exclude_days=Sun%2CSat&hide_total_contributions=true"
-    alt="GitHub Daily Streak"
-  />
-  <br/>
-  <img 
-    src="https://github-readme-stats-omega-nine-40.vercel.app/api/top-langs?username=AspireVenom&layout=donut-vertical&theme=transparent&hide=html,css,scss,less,shell,dockerfile,makefile,batchfile,powershell,hack,cython,ejs,mdx&size_weight=0.5&count_weight=0.5&hide_border=true&v=5" 
-    alt="Top Languages" 
-  />
-</p>
-
-
-
----
-
-### Connect with Me
-
-<div align="center">
-
-  <a href="mailto:alvarino@usf.edu">
-    <img
-      src="https://img.shields.io/badge/Email-%23EA4335?style=for-the-badge&logo=gmail&logoColor=white&labelColor=%23EA4335&color=%23EA4335&logoWidth=28"
-      alt="Email" height="65">
-  </a>
-  &nbsp;&nbsp;
-
-  <a href="https://www.dalvarino.net">
-    <img
-      src="https://img.shields.io/badge/Portfolio-%23000000?style=for-the-badge&logo=safari&logoColor=white&labelColor=%23000000&color=%23000000&logoWidth=28"
-      alt="Portfolio" height="65">
-  </a>
-  &nbsp;&nbsp;
-
-  <a href="https://github.com/AspireVenom">
-    <img
-      src="https://img.shields.io/badge/GitHub-%23181717?style=for-the-badge&logo=github&logoColor=white&labelColor=%23181717&color=%23181717&logoWidth=28"
-      alt="GitHub" height="65">
-  </a>
-
-</div>
-
---- 
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=AspireVenom&label=Profile%20views&color=0e75b6&style=flat" alt="Profile Views" />
-</p>
+- **Money paths fail closed.** If the system can't prove a charge is safe, a person decides.
+- **Correctness lives in the database.** Invariants are enforced by queries and transitions, not by every caller remembering the rules.
+- **Ship risky changes in stages.** Shadow runs, dry-run backfills, and kill switches before full rollout.
+- **Boring tech, good tests.** I choose what's easy to operate and test the edge cases that cost money.
